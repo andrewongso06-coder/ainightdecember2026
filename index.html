@@ -211,6 +211,23 @@ h3{font-size:clamp(17px,24px,21px);font-weight:700;margin-bottom:6px;letter-spac
 .archloop{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:14px;color:var(--muted);font-size:14px}
 .archloop svg{width:18px;height:18px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;animation:spin 4s linear infinite}
 @media (max-width:1px){.arch{grid-template-columns:1fr}.conn{height:34px}.conn::before{left:50%;right:auto;top:4px;bottom:4px;width:2px;height:auto}.conn::after,.conn i,.conn em{display:none}}
+/* Premise */
+.pl2{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.noise{position:relative;flex:1;min-height:230px;margin-top:10px}
+.nz{position:absolute;white-space:nowrap;font-size:13.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);transform:rotate(var(--r));animation:jit 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s);transition:opacity .8s ease}
+@keyframes jit{0%{transform:rotate(var(--r)) translate(0,0)}50%{transform:rotate(calc(var(--r)*-1)) translate(4px,-3px)}100%{transform:rotate(var(--r)) translate(-3px,3px)}}
+.active .nz{animation:jit 2.6s ease-in-out infinite alternate,dim 1s ease 1.4s forwards;animation-delay:calc(var(--i)*-.37s),1.4s}
+@keyframes dim{to{opacity:.35}}
+.order{display:flex;flex-direction:column;justify-content:center}
+.ostep{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 18px}
+.ostep .on{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:rgba(245,146,62,.15);color:var(--orange2)}
+.ostep b{display:block;font-size:18px;line-height:1.3}
+.ostep p{font-size:14px;color:var(--muted);margin-top:2px}
+.ostep.win{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.07)}
+.ostep.win .on{background:rgba(61,220,151,.18);color:var(--green)}
+.ovl{height:22px;position:relative}
+.ovl::before{content:"";position:absolute;left:35px;top:2px;bottom:6px;width:2px;background:linear-gradient(var(--orange),var(--indigo));opacity:.7}
+.ovl::after{content:"";position:absolute;left:31px;bottom:0;border:5px solid transparent;border-top-color:var(--indigo);border-bottom:0}
 /* Scale strip */
 .scale{display:flex;gap:28px;align-items:center;border:1px solid rgba(245,146,62,.4);background:linear-gradient(90deg,rgba(245,146,62,.09),rgba(245,146,62,.02));border-radius:16px;padding:18px 24px}
 .scale .pl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--orange)}
@@ -395,6 +412,28 @@ h3{font-size:clamp(17px,24px,21px);font-weight:700;margin-bottom:6px;letter-spac
       <span class="chip">Portal files</span>
     </div>
     <div class="by r" style="--d:.55s"><b>Andrew Ongso</b> · Founder &amp; CEO, BAIK Digital · 33 brand partners · $5M ad spend managed since 2022</div>
+  </div>
+</section>
+
+<!-- 1b · Premise -->
+<section class="slide" data-notes="Premisnya dulu. AI justru sempat bikin kami overwhelmed. Aku ikut banyak course dan seminar, dan hasilnya malah bingung: semuanya tercecer, makin banyak noise, makin tidak efisien. Pelajarannya: jangan mulai dari tool. Mulai dari blocker dan bottleneck kita sendiri. Kalau blocker dan bottleneck sudah beres, baru mulai yang add value atau solve problem. Setelah itu baru kejar asymmetric leverage: effort yang sama, output berlipat.">
+  <div class="inner">
+    <div class="kicker r">The premise</div>
+    <h2 class="r" style="--d:.05s">AI made us <span class="grad">overwhelmed</span> first.</h2>
+    <p class="lead r" style="--d:.12s">Too many courses, seminars and tools. Everything scattered. More noise, less efficiency.</p>
+    <div class="split mt" style="grid-template-columns:1fr 1fr;align-items:stretch">
+      <div class="card r" style="--d:.2s;display:flex;flex-direction:column"><span class="pl2">BEFORE · EVERYTHING AT ONCE</span>
+        <div class="noise"><span class="nz" style="left:4%;top:8%;--r:-6deg;--i:0">ChatGPT</span><span class="nz" style="left:38%;top:4%;--r:4deg;--i:1">AI seminar</span><span class="nz" style="left:68%;top:10%;--r:-3deg;--i:2">Prompt pack</span><span class="nz" style="left:12%;top:30%;--r:5deg;--i:3">Course #4</span><span class="nz" style="left:48%;top:26%;--r:-8deg;--i:4">Claude</span><span class="nz" style="left:76%;top:34%;--r:6deg;--i:5">Webinar</span><span class="nz" style="left:2%;top:54%;--r:-4deg;--i:6">New tool</span><span class="nz" style="left:30%;top:50%;--r:3deg;--i:7">Automation</span><span class="nz" style="left:62%;top:56%;--r:-5deg;--i:8">Agents</span><span class="nz" style="left:14%;top:76%;--r:6deg;--i:9">Workshop</span><span class="nz" style="left:44%;top:78%;--r:-3deg;--i:10">Course #9</span><span class="nz" style="left:70%;top:80%;--r:4deg;--i:11">Newsletter</span><span class="nz" style="left:84%;top:62%;--r:-7deg;--i:12">Gemini</span><span class="nz" style="left:22%;top:92%;--r:2deg;--i:13">Another course</span></div>
+      </div>
+      <div class="order">
+        <div class="ostep pop" data-at="1400"><span class="on">1</span><div><b>Start with blockers &amp; bottlenecks</b><p>Where are we stuck? What caps our growth?</p></div></div>
+        <div class="ovl pop" data-at="1600"></div>
+        <div class="ostep pop" data-at="1800"><span class="on">2</span><div><b>Then add value, solve problems</b><p>Only after the blockers are cleared.</p></div></div>
+        <div class="ovl pop" data-at="2000"></div>
+        <div class="ostep win pop" data-at="2200"><span class="on">3</span><div><b>Then go for asymmetric leverage</b><p>Same effort, multiplied output.</p></div></div>
+      </div>
+    </div>
+    <div class="punch pop mt" data-at="2800">Don't start with the tool. <span class="grad">Start with the bottleneck.</span></div>
   </div>
 </section>
 
